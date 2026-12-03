@@ -76,17 +76,3 @@ npm run build
 
 Tests cover exact grayscale values, alpha preservation, inversion/brightness, complete edge coverage, and whole-image versus tiled equivalence for all six filters at multiple tile sizes. Browser checks covered successful processing of all 5,184 sample tiles, comparison mode, a real 12-run benchmark, PNG download, mobile settings, theme switching, and console errors (none observed).
 
-## GitHub Pages
-
-1. Push the project to your GitHub repository.
-2. In Settings → Pages, set the source to GitHub Actions.
-3. Use a workflow that checks out the repo, sets up Node 22, runs `npm ci` and `npm run build`, then uploads `dist` using `actions/upload-pages-artifact@v3` and deploys using `actions/deploy-pages@v4`. Give the deployment job `pages: write` and `id-token: write` permissions and the `github-pages` environment.
-4. Vite's `base: './'` makes the generated assets and workers usable under a repository subpath.
-
-For Vercel, import the repository, choose Vite, use build command `npm run build`, and output directory `dist`. No environment variables or backend are needed.
-
-For Sites, `.openai/hosting.json` records the private Site identity and static output directory. Do not reuse its project ID for a separate new Site.
-
-## Original repository link
-
-The original was provided as a ZIP, with no GitHub URL. The site's GitHub link is explicitly a topic/exploration link, not a fabricated project repository. Replace it with your real repository link when available.
