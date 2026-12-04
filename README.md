@@ -51,7 +51,34 @@ The implemented studio follows this design direction and includes a full hero, e
 - `src/utils/tiles.ts`: complete tile coverage and neighborhood extraction.
 - `src/App.tsx`: page sections, metrics, theme, notices.
 
-Tech: React, Vite, TypeScript, Tailwind CSS with custom CSS, Framer Motion, Recharts, Lucide, Canvas API, Web Workers.
+## Tech Stack
+
+### Java project (desktop, original implementation)
+| Layer | Technology |
+|---|---|
+| Frontend (UI) | JavaFX (Stage, Scene, Canvas, AnimationTimer) |
+| Backend (logic) | Plain Java: ImageProcessor, ImageFilter (Strategy pattern), ExecutorService thread pool |
+| Database | None. Images are read from files using ImageIO |
+| Build tool | Maven |
+
+### Website (browser port)
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Processing ("backend") | Web Workers (browser threads) with a custom WorkerPool |
+| Rendering | Canvas API |
+| Database | None. Images stay in browser memory |
+| Hosting | Static site (Vercel / GitHub Pages) |
+
+### Architecture note
+TileForge is fully client-side. There is no server and no database, so images never leave the user device. The Java version uses a thread pool; the web version uses Web Workers to do the same tile-based parallel processing.
+
+### Future scope
+- Backend: Node.js/Express or Spring Boot with a POST /process API
+- Database: PostgreSQL or MongoDB for user accounts and saved results
+- Authentication (JWT) and cloud storage for user galleries
+
+
 
 ## Mapping to Java
 
